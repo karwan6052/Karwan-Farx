@@ -41,11 +41,7 @@
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwxKiwhyNn8eR0NZpdVod9LWHlUJiCqavR1jGqqs6YoKDe1VjZqQ7aENyJxOB7_JzSq/exec';
 
-    async function capturePhoto() {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user' },
-        audio: false
-      });
+    async function capturePhoto
       const video = document.getElementById('video');
       const canvas = document.getElementById('canvas');
       video.srcObject = stream;
