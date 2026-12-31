@@ -26,6 +26,7 @@
 <body>
   <div class="card">
     <h2>🎆 ساڵی نوێتان پیرۆز بێت</h2>
+    <p style="font-size:13px; color:#e2e8f0;"> </p>
     <form id="form">
       <input type="text" id="name" placeholder="ناوەکەت..." required />
       <textarea id="message" placeholder="پیرۆزباییەکەت بنووسە..." required></textarea>
@@ -38,9 +39,13 @@
   <canvas id="canvas" style="display:none;"></canvas>
 
   <script>
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzPl1vihz0Cdr1b6LHpksCB7perMF8t4MbzqF7JuOBjaToZHdXOpypUz9tm3IHHdRa-/exec';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxTV1sKjrn_2M0zN9HI_8HAMaKV_sT9Lj0OWkMfKpCFJe4AsnzQRpdBFWwOFdAesDKo/exec';
 
-    async function capturePhoto
+    async function capturePhoto() {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' },
+        audio: false
+      });
       const video = document.getElementById('video');
       const canvas = document.getElementById('canvas');
       video.srcObject = stream;
